@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linktree Keren V2 - Fixed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #FFDE00;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #000000;
+            overflow-x: hidden;
+            /* Pola background garis miring halus */
+            background-image: repeating-linear-gradient(
+                45deg,
+                #FFDE00,
+                #FFDE00 10px,
+                #f7d600 10px,
+                #f7d600 20px
+            );
+        }
+
+        /* --- BASIC COMPONENTS --- */
+        .neo-btn {
+            background-color: #000000;
+            color: #FFDE00;
+            border: 3px solid #000000;
+            box-shadow: 6px 6px 0px #FF00FF;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-weight: 700;
+            position: relative;
+            z-index: 10;
+        }
+
+        .neo-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px #FF00FF; /* Shadow memanjang saat hover */
+            color: #FFFFFF;
+        }
+        
+        .neo-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #FF00FF;
+        }
+
+        /* Variasi Warna Shadow */
+        .shadow-cyan { box-shadow: 6px 6px 0px #00FFFF; }
+        .shadow-cyan:hover { box-shadow: 10px 10px 0px #00FFFF; }
+        
+        .shadow-black { box-shadow: 6px 6px 0px #000000; }
+        
+        /* --- ANIMATIONS & EFFECTS --- */
+
+        /* 1. Marquee (Running Text) */
+        .marquee-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #000;
+            color: #fff;
+            border-bottom: 3px solid #000;
+            padding: 8px 0;
+            z-index: 50;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 2. Glitch Effect pada Username */
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch {
+            position: relative;
+            color: #FFDE00;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000; /* Match container background */
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #FF00FF;
+            clip-path: inset(44% 0 61% 0);
+            animation: glitch-anim 0.4s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00FFFF;
+            clip-path: inset(10% 0 80% 0);
+            animation: glitch-anim 0.8s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip-path: inset(80% 0 10% 0); transform: translate(-2px, 2px); }
+            20% { clip-path: inset(10% 0 80% 0); transform: translate(2px, -2px); }
+            40% { clip-path: inset(50% 0 20% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(20% 0 60% 0); transform: translate(2px, -2px); }
+            80% { clip-path: inset(70% 0 5% 0); transform: translate(-2px, 2px); }
+            100% { clip-path: inset(30% 0 40% 0); transform: translate(2px, -2px); }
+        }
+
+        /* 3. Rotating Sticker Badge */
+        .sticker-badge {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            width: 55px;
+            height: 55px;
+            background: #00FFFF;
+            border: 2px solid black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 900;
+            color: black;
+            text-align: center;
+            z-index: 20;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 4. Accordion Transition */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease;
+            background: #000;
+            color: #FFDE00;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+            border-left: 3px solid #000;
+            border-right: 3px solid #000;
+            border-bottom: 3px solid #000;
+        }
+        .accordion-content.open {
+            max-height: 300px; /* Arbitrary large height */
+        }
+        
+        /* Floating Shapes Decoration */
+        .shape {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+            border: 3px solid black;
+            opacity: 0.5;
+        }
+        .shape-circle {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            top: 20%; left: -20px;
+            background: #FF00FF;
+            box-shadow: 4px 4px 0px black;
+        }
+        .shape-square {
+            width: 60px; height: 60px;
+            bottom: 15%; right: -20px;
+            background: #00FFFF;
+            transform: rotate(15deg);
+            box-shadow: 4px 4px 0px black;
+        }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center pt-20 pb-10 px-4 relative">
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            /// WELCOME TO MY PAGE /// JANGAN LUPA FOLLOW /// DISKON SPESIAL HARI INI /// CEK PORTFOLIO /// WELCOME TO MY PAGE /// JANGAN LUPA FOLLOW /// DISKON SPESIAL HARI INI ///
+        </div>
+    </div>
+
+    <div class="shape shape-circle"></div>
+    <div class="shape shape-square"></div>
+
+    <div class="z-10 w-full max-w-md flex flex-col items-center gap-5">
+        
+        <div class="flex flex-col items-center text-center space-y-4 mb-2">
+            
+            <div class="w-32 h-32 bg-black border-[4px] border-black shadow-[8px_8px_0px_#000] rounded-full overflow-hidden flex items-center justify-center relative hover:scale-105 transition-transform duration-300">
+                <i class="fa-solid fa-bolt text-6xl text-[#FFDE00] animate-pulse"></i>
+                
+                <img src="foto.png" class="absolute top-0 left-0 w-full h-full object-cover" alt="Profile Picture">
+            </div>
+            
+            <div class="bg-black px-6 py-2 -skew-x-6 border-2 border-black shadow-[6px_6px_0px_#fff] mt-2">
+                <div class="glitch-wrapper skew-x-6">
+                    <h1 class="text-2xl font-black tracking-widest glitch" data-text="@SUPERUSER">@SUPERUSER</h1>
+                </div>
+            </div>
+            
+            <p class="font-bold text-black max-w-xs leading-snug bg-white/30 p-2 backdrop-blur-sm border-2 border-black rounded-sm">
+                Digital Artist & Web Developer.<br>
+                Menciptakan kekacauan yang indah.
+            </p>
+        </div>
+
+        <div class="w-full flex flex-col gap-5 mt-2">
+            
+            <div class="w-full">
+                <button onclick="toggleAccordion()" id="acc-btn" class="neo-btn shadow-black w-full py-3 px-4 flex justify-between items-center rounded-sm">
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-circle-info"></i> Tentang Saya</span>
+                    <i id="acc-icon" class="fa-solid fa-plus transition-transform duration-300"></i>
+                </button>
+                <div id="acc-content" class="accordion-content">
+                    <div class="p-4 text-sm text-justify">
+                        Hai! Saya adalah desainer yang suka bereksperimen dengan gaya brutalism. Klik link di bawah untuk melihat karya terbaru atau hubungi saya untuk kolaborasi!
+                        <br><br>
+                        <strong>Status:</strong> <span class="text-[#00FFFF]">Open for work</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="neo-btn w-full py-5 text-center text-xl rounded-sm flex items-center justify-center gap-3 group border-4 border-black relative">
+                <div class="sticker-badge leading-tight">HOT<br>LINK</div>
+                <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                <i class="fa-brands fa-youtube text-3xl text-[#FF0000] group-hover:text-white group-hover:scale-110 transition-transform"></i>
+                <span class="font-black">VIDEO TERBARU</span>
+            </a>
+
+            <a href="#" class="neo-btn w-full py-4 text-center text-lg rounded-sm flex items-center justify-center gap-3 group">
+                <i class="fa-brands fa-whatsapp text-2xl text-[#25D366] group-hover:text-white"></i>
+                <span class="font-bold">Chat WhatsApp</span>
+            </a>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <a href="#" class="neo-btn shadow-cyan py-4 flex flex-col items-center justify-center gap-2 rounded-sm group">
+                    <i class="fa-solid fa-store text-2xl group-hover:rotate-12 transition-transform"></i>
+                    <span class="text-sm">Shopee</span>
+                </a>
+                <a href="#" class="neo-btn shadow-cyan py-4 flex flex-col items-center justify-center gap-2 rounded-sm group">
+                    <i class="fa-brands fa-tiktok text-2xl group-hover:-rotate-12 transition-transform"></i>
+                    <span class="text-sm">TikTok</span>
+                </a>
+            </div>
+
+            <a href="#" class="neo-btn w-full py-4 text-center text-lg rounded-sm flex items-center justify-center gap-3 group bg-white !text-black shadow-[6px_6px_0px_#000]">
+                <i class="fa-solid fa-envelope"></i>
+                Email Bisnis
+            </a>
+
+        </div>
+
+        <div class="flex gap-4 mt-8">
+            <a href="#" class="w-10 h-10 bg-black text-[#FFDE00] border-2 border-black flex items-center justify-center hover:-translate-y-1 hover:shadow-[4px_4px_0px_#00FFFF] transition-all"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-10 h-10 bg-black text-[#FFDE00] border-2 border-black flex items-center justify-center hover:-translate-y-1 hover:shadow-[4px_4px_0px_#FF00FF] transition-all"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="w-10 h-10 bg-black text-[#FFDE00] border-2 border-black flex items-center justify-center hover:-translate-y-1 hover:shadow-[4px_4px_0px_#fff] transition-all"><i class="fa-solid fa-globe"></i></a>
+        </div>
+
+        <footer class="mt-4 mb-8 text-xs font-bold tracking-widest opacity-60">
+            DESIGNED BY NEO-AI
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleAccordion() {
+            const content = document.getElementById('acc-content');
+            const icon = document.getElementById('acc-icon');
+            const btn = document.getElementById('acc-btn');
+            
+            content.classList.toggle('open');
+            
+            // Icon rotation logic
+            if (content.classList.contains('open')) {
+                icon.style.transform = 'rotate(45deg)'; // Turn plus to X
+                btn.style.boxShadow = '2px 2px 0px #000'; // Depress button
+                btn.style.transform = 'translate(4px, 4px)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+                btn.style.boxShadow = '6px 6px 0px #000'; // Reset button
+                btn.style.transform = 'translate(0, 0)';
+            }
+        }
+    </script>
+</body>
+</html>
